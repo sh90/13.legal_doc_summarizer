@@ -1,4 +1,4 @@
-# 📘 Modular Summarizer Demo — Technical Deep Dive
+# Summarizer Demo — Technical Deep Dive
 
 ## Project Purpose
 This demo is designed to **teach the evolution of summarization techniques** — from naive summarization to advanced **RAG and compositional pipelines**. Participants will not only use these features but also **look under the hood** at chunking, embeddings, retrieval, and model prompting.

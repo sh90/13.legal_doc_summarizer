@@ -10,8 +10,8 @@ from utils.chunking import token_chunks
 from utils.metrics import coverage, redundancy, sentence_citations
 from utils.quotes import quote_preserving
 
-st.set_page_config(page_title="Modular Summarizer Demo", page_icon="📑", layout="wide")
-st.title("📑 Modular Summarizer Demo")
+st.set_page_config(page_title=" Summarizer Demo", page_icon="📑", layout="wide")
+st.title(" Modular Summarizer Demo")
 
 tab_upload, tab_url = st.tabs(["Upload TXT/PDF", "From URL (PDF or Web Page)"])
 
@@ -86,10 +86,6 @@ def run_pipeline(text: str, enforce_length: bool, target_words: int, key_prefix:
     want_headlines = st.checkbox("Headline + Blurbs (Title, TL;DR, LinkedIn, X)", value=False, key=f"headlines_{key_prefix}")
     want_keypoints = st.checkbox("Key Points Extractor (bullets, actions, deadlines, owners)", value=False, key=f"keypoints_{key_prefix}")
     want_quotes = st.checkbox("Quote-Preserving Mode (verbatim sentences with citations)", value=False, key=f"quotes_{key_prefix}")
-    # want_quotes = st.checkbox("Show citations & quality metrics (coverage / redundancy)",
-    #     value=True,
-    #     key=f"show_citations_{key_prefix}",
-    # )
 
     run_key = f"results_{key_prefix}"
     if st.button("Run Summary", type="primary", key=f"runbtn_{key_prefix}"):
@@ -175,11 +171,11 @@ def run_pipeline(text: str, enforce_length: bool, target_words: int, key_prefix:
 
         # --- Styles Library applied to a base summary ---
         # Choose a base: Baseline if available, else first generated
-        base_name = None
         base_summary = None
         for candidate in ["Baseline"] + list(results.keys()):
             if candidate in results and isinstance(results[candidate], str) and results[candidate]:
-                base_name = candidate; base_summary = results[candidate]; break
+                base_summary = results[candidate]
+                break
         if styles and base_summary:
             st.markdown("## 🎨 Styled Versions")
             for s in styles:
@@ -193,15 +189,12 @@ def run_pipeline(text: str, enforce_length: bool, target_words: int, key_prefix:
         # --- Headline + Blurbs ---
         if want_headlines:
             try:
-
                 meta = hl.generate(text)
+                print(meta)
+                print(type(meta))
                 st.markdown("## 🏷️ Headline & Blurbs")
                 st.markdown(f"**Title:** {meta.get('title','')}")
                 st.markdown(f"**TL;DR:** {meta.get('tldr','')}")
-                with st.expander("LinkedIn blurb"):
-                    st.write(meta.get("linkedin_blurb",""))
-                with st.expander("X blurb"):
-                    st.write(meta.get("x_blurb",""))
             except Exception as e:
                 st.info(f"Headline/Blurbs failed: {e}")
 
@@ -254,6 +247,8 @@ with tab_upload:
         run_pipeline(text, enforce_length=False, target_words=250, key_prefix="upload")
     else:
         st.info("Upload a .txt or .pdf to begin.")
+
+
 
 with tab_url:
     url = st.text_input("Paste a public URL (PDF or HTML)", key="url_input")
